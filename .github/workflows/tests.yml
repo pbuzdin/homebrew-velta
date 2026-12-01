@@ -1,0 +1,43 @@
+name: Cask tests
+
+# Style + online audit + a real install/uninstall of the cask on macOS
+# (the DMG checks need hdiutil, so audit runs on a macOS runner).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cask:
+    runs-on: macos-15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+      HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Tap this checkout
+        run: |
+          brew tap pbuzdin/velta "$GITHUB_WORKSPACE"
+          brew trust --cask pbuzdin/velta/velta
+
+      - name: brew style
+        run: brew style --cask pbuzdin/velta/velta
+
+      - name: brew audit
+        run: |
+          brew audit --cask --tap pbuzdin/velta
+          brew audit --cask --online --strict pbuzdin/velta/velta
+
+      - name: Install, check, zap
+        run: |
+          brew install --cask pbuzdin/velta/velta
+          test -d /Applications/Velta.app
+          /usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' /Applications/Velta.app/Contents/Info.plist
+          brew uninstall --cask --zap pbuzdin/velta/velta
+          test ! -e /Applications/Velta.app
