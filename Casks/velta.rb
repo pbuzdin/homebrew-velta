@@ -27,12 +27,18 @@ cask "velta" do
     "~/Library/WebKit/org.velta",
   ]
 
+  # Velta is ad-hoc signed, not notarized: without this, Gatekeeper blocks
+  # the first launch of a quarantined download.
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Velta.app"],
+                   sudo: false
+  end
+
   caveats <<~EOS
-    Velta is ad-hoc signed and not notarized yet, so macOS blocks the first
-    launch ("Apple could not verify..."). Approve it once: try to open Velta,
-    then click "Open Anyway" in System Settings > Privacy & Security.
-    Or clear the download quarantine in Terminal:
+    Velta is ad-hoc signed and not notarized yet. This cask clears the
+    download quarantine after install, so Velta opens without a Gatekeeper
+    prompt. Installed with --quarantine or by hand from the DMG? Run:
       xattr -dr com.apple.quarantine #{appdir}/Velta.app
-    Velta updates itself in place after that.
   EOS
 end
