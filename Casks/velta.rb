@@ -17,6 +17,14 @@ cask "velta" do
 
   app "Velta.app"
 
+  # Velta is ad-hoc signed, not notarized: without this, Gatekeeper blocks
+  # the first launch of the quarantined download.
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/Velta.app"],
+        must_succeed: false
+  end
+
   zap trash: [
     "~/Library/Application Support/org.velta",
     "~/Library/Caches/org.velta",
@@ -26,14 +34,6 @@ cask "velta" do
     "~/Library/Saved Application State/org.velta.savedState",
     "~/Library/WebKit/org.velta",
   ]
-
-  # Velta is ad-hoc signed, not notarized: without this, Gatekeeper blocks
-  # the first launch of a quarantined download.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Velta.app"],
-                   sudo: false
-  end
 
   caveats <<~EOS
     Velta is ad-hoc signed and not notarized yet. This cask clears the

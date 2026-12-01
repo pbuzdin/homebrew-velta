@@ -19,16 +19,19 @@ brew install --cask velta
 ## First launch: Gatekeeper
 
 The macOS build is ad-hoc signed and **not notarized** (there is no Apple
-Developer ID yet), so macOS blocks the first launch with "Apple could not
-verify Velta…". The app is not damaged. Approve it once, either:
+Developer ID yet). Gatekeeper blocks the first launch of a non-notarized app
+downloaded from the internet, so the cask's `postflight_steps` clears the
+download quarantine (`xattr -dr com.apple.quarantine`) on `Velta.app` right
+after install. Velta then opens with no prompt. Once Velta is notarized this
+step will be dropped.
 
-- try to open Velta, then open **System Settings → Privacy & Security**,
-  scroll down and click **Open Anyway** (confirm with your password), or
-- clear the download quarantine in Terminal:
+If you installed with `--quarantine`, or dragged the app from the DMG by hand,
+approve it once: open **System Settings → Privacy & Security** and click
+**Open Anyway** (macOS 15+ no longer offers right-click → Open), or run:
 
-  ```sh
-  xattr -dr com.apple.quarantine /Applications/Velta.app
-  ```
+```sh
+xattr -dr com.apple.quarantine /Applications/Velta.app
+```
 
 ## Updates
 
