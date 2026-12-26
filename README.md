@@ -54,3 +54,16 @@ accounts and keys. Back them up first if you need them.
 ## License
 
 GPLv3, like Velta itself. See [LICENSE](LICENSE).
+
+## Velta CLI (formula, macOS and Linux)
+
+Velta CLI and TUI (`velta`) for macOS Apple Silicon and Linux x86_64:
+
+```sh
+brew install pbuzdin/velta/velta-cli
+```
+
+The formula installs the prebuilt `velta` binary from Velta CLI `cli-v*` GitHub
+Releases and is updated automatically by `.github/workflows/velta-cli.yml` in
+this tap. Source and usage notes:
+[velta-cli README](https://github.com/pbuzdin/velta/tree/master/packages/velta-cli).
