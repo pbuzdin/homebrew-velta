@@ -1,8 +1,8 @@
 class VeltaCli < Formula
   desc "Minimal, secure CLI and TUI for Velta"
   homepage "https://github.com/pbuzdin/velta"
-  license "GPL-3.0-only"
   version "1.0.1"
+  license "GPL-3.0-only"
 
   on_macos do
     if Hardware::CPU.arm?

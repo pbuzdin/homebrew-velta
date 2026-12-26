@@ -75,8 +75,8 @@ if not (SHA_RE.fullmatch(mac_sha) and SHA_RE.fullmatch(lin_sha)):
 formula = f'''class VeltaCli < Formula
   desc "Minimal, secure CLI and TUI for Velta"
   homepage "https://github.com/pbuzdin/velta"
-  license "GPL-3.0-only"
   version "{ver}"
+  license "GPL-3.0-only"
 
   on_macos do
     if Hardware::CPU.arm?
