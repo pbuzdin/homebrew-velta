@@ -70,9 +70,9 @@ jobs:
           export PATH="/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:$PATH"
           command -v brew
           brew tap pbuzdin/velta "$GITHUB_WORKSPACE"
+          brew trust pbuzdin/velta || brew trust --formula pbuzdin/velta/velta-cli
           brew style --formula pbuzdin/velta/velta-cli
           brew audit --formula pbuzdin/velta/velta-cli
-          brew trust pbuzdin/velta
           brew install pbuzdin/velta/velta-cli
           ver="$(sed -n 's/^  version "\(.*\)"/\1/p' Formula/velta-cli.rb)"
           "$(brew --prefix)/bin/velta" --version | tee /tmp/velta-ver.txt
