@@ -1,6 +1,6 @@
 cask "velta" do
-  version "1.5.8"
-  sha256 "1f74c4945dbb5f8a392ed95dc3b49a2d83c75a6f9e538cf993b0c9e157e7f573"
+  version "1.5.17"
+  sha256 "f93d84860bdbaa42a361b7acf84c471b4e88ecfef584358fdc381625a11c533d"
 
   url "https://github.com/pbuzdin/velta/releases/download/v#{version}/Velta_#{version}_universal.dmg"
   name "Velta"
